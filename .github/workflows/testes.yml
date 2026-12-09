@@ -21,7 +21,14 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Executar testes
-        run: mvn -B test
+        run: mvn -B verify
+      - name: Enviar cobertura ao Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: ./transaction-service/target/site/jacoco/jacoco.xml,./analysis-service/target/site/jacoco/jacoco.xml,./portal-service/target/site/jacoco/jacoco.xml
+          flags: unittests
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
   integracao-rabbitmq:
     runs-on: ubuntu-latest

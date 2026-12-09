@@ -1,6 +1,7 @@
 # Antifraude simplificado
 
 [![Testes](https://github.com/JTBCode86/antifraude-simplificado/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/JTBCode86/antifraude-simplificado/actions/workflows/testes.yml)
+[![Cobertura](https://codecov.io/gh/JTBCode86/antifraude-simplificado/branch/main/graph/badge.svg)](https://codecov.io/gh/JTBCode86/antifraude-simplificado)
 
 Projeto didático individual para demonstrar um portal web com BFF, dois microserviços Spring Boot, bancos isolados, RabbitMQ, Kafka e Redis. A regra de análise é fictícia e serve apenas para demonstrar o fluxo; não deve ser usada para decisões financeiras reais.
 
@@ -185,9 +186,9 @@ O Compose acima continua construindo as imagens localmente; baixar as imagens n�
 <a id="testes-automatizados"></a>
 ## 🧪 Testes automatizados
 
-Os testes automatizados usam JUnit 5 e Mockito e cobrem os três módulos, incluindo decisões manuais, idempotência, análise, publicação de eventos e cache: a segunda leitura usa o cache e resultados inexistentes não são armazenados. O build Docker executa esses testes antes de empacotar cada serviço.
+Os testes automatizados usam JUnit 5 e Mockito e cobrem os três módulos, incluindo decisões manuais, idempotência, análise, publicação de eventos e cache: a segunda leitura usa o cache e resultados inexistentes não são armazenados. O JaCoCo mede a cobertura de linhas em cada módulo e o build falha se algum ficar abaixo de 95%.
 
-O GitHub Actions executa os testes com Java 17 em cada push e pull request, incluindo os testes de contrato. Em trabalhos separados, executa o teste de integração com um RabbitMQ temporário e constrói as imagens Docker dos três serviços, sem publicá-las.
+O GitHub Actions executa `mvn verify` com Java 17 em cada push e pull request, gera os relatórios JaCoCo e os envia ao Codecov. Para habilitar o envio, configure `CODECOV_TOKEN` nos secrets do repositório, ou habilite uploads sem token no Codecov para o repositório público. Em trabalhos separados, executa o teste de integração com um RabbitMQ temporário e constrói as imagens Docker dos três serviços, sem publicá-las.
 
 Os builds Docker usam cache do GitHub Actions separado por serviço. As dependências Maven são preparadas em uma camada anterior ao código para permitir seu reaproveitamento; alterações nos arquivos `pom.xml` ou a ausência do cache podem exigir novos downloads.
 
@@ -202,10 +203,10 @@ docker run --rm `
   --mount "type=bind,source=$($PWD.Path),target=/workspace" `
   --workdir /workspace `
   maven:3.9.9-eclipse-temurin-17 `
-  mvn -B test
+  mvn -B verify
 ```
 
-Uma saída com `BUILD SUCCESS`, sem falhas ou erros nos módulos, indica que os testes passaram.
+Uma saída com `BUILD SUCCESS`, sem falhas ou erros nos módulos, indica que os testes passaram e atingiram a meta mínima de cobertura. Os relatórios HTML ficam em `*/target/site/jacoco/index.html`.
 
 Para executar também o teste de integração de retry e DLQ, crie um RabbitMQ temporário isolado:
 
