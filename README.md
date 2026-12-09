@@ -1,7 +1,8 @@
 # Antifraude simplificado
 
 [![Testes](https://github.com/JTBCode86/antifraude-simplificado/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/JTBCode86/antifraude-simplificado/actions/workflows/testes.yml)
-[![Cobertura](https://codecov.io/gh/JTBCode86/antifraude-simplificado/branch/main/graph/badge.svg)](https://codecov.io/gh/JTBCode86/antifraude-simplificado)
+[![Meta de cobertura JaCoCo: 95%](https://img.shields.io/badge/JaCoCo-meta%20de%20cobertura%2095%25-brightgreen)](#testes-automatizados)
+[![Release atual](https://img.shields.io/github/v/release/JTBCode86/antifraude-simplificado)](https://github.com/JTBCode86/antifraude-simplificado/releases/latest)
 
 Projeto didático individual para demonstrar um portal web com BFF, dois microserviços Spring Boot, bancos isolados, RabbitMQ, Kafka e Redis. A regra de análise é fictícia e serve apenas para demonstrar o fluxo; não deve ser usada para decisões financeiras reais.
 
@@ -77,7 +78,7 @@ No GET de análise, o Serviço de Análise consulta o Redis; em caso de cache mi
 
 | Aplicação | Responsabilidade | Documentação |
 |---|---|---|
-| **Portal web / BFF** | Visão geral e operações da banca, mais uma página dedicada à saúde, eventos Kafka e cache Redis. | [Ver README](portal-service/README.md) |
+| **Portal web / BFF** | Página Sobre, visão geral e operações da banca, além de uma página dedicada à saúde, eventos Kafka e cache Redis. | [Ver README](portal-service/README.md) |
 | **Serviço de Transações** | Registra transações, publica no RabbitMQ, acompanha análises e registra decisões manuais de revisão. | [Ver README](transaction-service/README.md) |
 | **Serviço de Análise** | Analisa transações, consulta o Redis e publica resultados no Kafka. | [Ver README](analysis-service/README.md) |
 
@@ -89,10 +90,11 @@ As animações abaixo demonstram as operações do portal e a página de observa
 ### Roteiro rápido
 
 1. [Inicie os serviços](#como-executar) e abra o [Portal](http://localhost:8080).
-2. Crie uma transação de `R$ 125,00` e acompanhe o resultado automático `APPROVED`.
-3. Crie uma transação de `R$ 1.700,00`; quando ficar `REVIEW`, aprove ou rejeite e confirme que a decisão manual não substitui o resultado automático.
-4. Execute o teste guiado de **idempotência** e confirme que as mensagens repetidas geram uma única análise.
-5. Abra **Observabilidade** para consultar a saúde dos serviços, os eventos Kafka e as estatísticas do Redis.
+2. Acesse **Sobre** para conhecer o objetivo e o contexto educacional do projeto; depois, acompanhe as operações em **Visão geral**.
+3. Crie uma transação de `R$ 125,00` e acompanhe o resultado automático `APPROVED`.
+4. Crie uma transação de `R$ 1.700,00`; quando ficar `REVIEW`, aprove ou rejeite e confirme que a decisão manual não substitui o resultado automático.
+5. Execute o teste guiado de **idempotência** e confirme que as mensagens repetidas geram uma única análise.
+6. Abra **Observabilidade** para consultar a saúde dos serviços, os eventos Kafka e as estatísticas do Redis.
 
 ### ✅ Aprovação automática
 
@@ -188,7 +190,7 @@ O Compose acima continua construindo as imagens localmente; baixar as imagens n�
 
 Os testes automatizados usam JUnit 5 e Mockito e cobrem os três módulos, incluindo decisões manuais, idempotência, análise, publicação de eventos e cache: a segunda leitura usa o cache e resultados inexistentes não são armazenados. O JaCoCo mede a cobertura de linhas em cada módulo e o build falha se algum ficar abaixo de 95%.
 
-O GitHub Actions executa `mvn verify` com Java 17 em cada push e pull request, gera os relatórios JaCoCo e os envia ao Codecov. Para habilitar o envio, configure `CODECOV_TOKEN` nos secrets do repositório, ou habilite uploads sem token no Codecov para o repositório público. Em trabalhos separados, executa o teste de integração com um RabbitMQ temporário e constrói as imagens Docker dos três serviços, sem publicá-las.
+O GitHub Actions executa `mvn verify` com Java 17 em cada push e pull request e aplica a meta mínima de 95% de cobertura de linhas em cada módulo. O selo JaCoCo no início deste README indica essa meta mínima, não o percentual medido. O envio dos relatórios ao Codecov é não bloqueante e requer o secret `CODECOV_TOKEN`; sem ele, o upload é rejeitado e o Codecov não consegue exibir a cobertura medida. Em trabalhos separados, executa o teste de integração com um RabbitMQ temporário e constrói as imagens Docker dos três serviços, sem publicá-las.
 
 Os builds Docker usam cache do GitHub Actions separado por serviço. As dependências Maven são preparadas em uma camada anterior ao código para permitir seu reaproveitamento; alterações nos arquivos `pom.xml` ou a ausência do cache podem exigir novos downloads.
 
