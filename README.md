@@ -85,7 +85,7 @@ No GET de análise, o Serviço de Análise consulta o Redis; em caso de cache mi
 <a id="demo"></a>
 ## 🎬 Demo
 
-As animações abaixo demonstram as operações do portal e a página de observabilidade, incluindo o resumo da saúde agrupado por aplicações e infraestrutura.
+A navegação e as animações abaixo apresentam a página Sobre, as operações do portal e a observabilidade, incluindo a saúde agrupada por aplicações e infraestrutura.
 
 ### Roteiro rápido
 
@@ -95,6 +95,10 @@ As animações abaixo demonstram as operações do portal e a página de observa
 4. Crie uma transação de `R$ 1.700,00`; quando ficar `REVIEW`, aprove ou rejeite e confirme que a decisão manual não substitui o resultado automático.
 5. Execute o teste guiado de **idempotência** e confirme que as mensagens repetidas geram uma única análise.
 6. Abra **Observabilidade** para consultar a saúde dos serviços, os eventos Kafka e as estatísticas do Redis.
+
+### ℹ️ Sobre
+
+![Demonstração da página Sobre, com o objetivo educacional, o contexto e o fluxo do projeto](docs/assets/sobre.gif)
 
 ### ✅ Aprovação automática
 
@@ -106,9 +110,9 @@ As animações abaixo demonstram as operações do portal e a página de observa
 
 ![Demonstração da revisão manual de uma transação](docs/assets/aprovacao-manual.gif)
 
-**Dados de entrada:** estabelecimento `Loja-Demo`; valor `R$ 1.700,00`.
+**Dados de entrada:** estabelecimento `Loja-Demo-Captura`; valor `R$ 1.700,00`.
 
-**Decisão manual:** aprovar; responsável `Demo`; justificativa `Aprovação Demo`.
+**Decisão manual:** aprovar; responsável `Demo`; justificativa `Aprovação de demonstração`.
 
 ### 🔁 Idempotência
 
