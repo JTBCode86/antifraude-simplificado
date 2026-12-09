@@ -14,6 +14,7 @@ docker compose up --build
 
 Abra [http://localhost:8080](http://localhost:8080). O Portal BFF permite:
 
+- Consultar a página **Sobre**, com o objetivo, o fluxo demonstrado e o contexto educacional do bootcamp do Mercado Livre.
 - Criar e acompanhar transações, consultar os resultados e visualizar gráficos.
 - Aprovar ou rejeitar uma transação cuja análise automática esteja `REVIEW`. A ação manual não altera o resultado automático e requer responsável e justificativa.
 - Executar um teste guiado de idempotência que publica duas cópias da mesma mensagem e confirma a existência de uma única análise.

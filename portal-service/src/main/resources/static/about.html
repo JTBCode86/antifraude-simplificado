@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe600">
+  <title>Sobre · Portal Antifraude</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Painel Antifraude - início">
+      <span class="brand-mark">A</span>
+      <span>ADA <span class="brand-light">/ portal antifraude</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <a class="nav-link nav-link-active" href="/about.html" aria-current="page">Sobre</a>
+      <a class="nav-link" href="/">Visão geral</a>
+      <a class="nav-link" href="/observability.html">Observabilidade</a>
+    </nav>
+    <div class="system-state">Projeto educacional</div>
+  </header>
+
+  <main class="page about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <p class="eyebrow">PROJETO EDUCACIONAL</p>
+      <h1 id="about-title">Sobre o projeto</h1>
+      <p class="about-hero-copy">
+        Uma demonstração didática de um fluxo antifraude baseado em microserviços e eventos,
+        desenvolvida durante minha participação no bootcamp do Mercado Livre.
+      </p>
+    </section>
+
+    <section class="about-content-grid" aria-label="Objetivo e contexto">
+      <article class="about-card">
+        <p class="eyebrow">OBJETIVO</p>
+        <h2>Aprender demonstrando</h2>
+        <p>
+          O projeto acompanha uma transação desde o recebimento até a análise e, quando necessário,
+          a revisão manual. Seu objetivo é demonstrar conceitos de arquitetura distribuída em um
+          exemplo simples, executável localmente e fácil de explorar.
+        </p>
+      </article>
+      <article class="about-card">
+        <p class="eyebrow">CONTEXTO</p>
+        <h2>Bootcamp do Mercado Livre</h2>
+        <p>
+          Este projeto foi desenvolvido para fins educacionais no contexto da participação no
+          bootcamp do Mercado Livre. É uma iniciativa independente de aprendizado, não um produto
+          oficial da empresa nem um sistema utilizado para decisões financeiras reais.
+        </p>
+      </article>
+    </section>
+
+    <section class="about-card about-flow-card" aria-labelledby="about-flow-title">
+      <p class="eyebrow">COMO FUNCIONA</p>
+      <h2 id="about-flow-title">Da transação ao resultado</h2>
+      <ol class="about-steps">
+        <li class="about-step">
+          <span class="about-step-number">01</span>
+          <h3>Recebimento</h3>
+          <p>O Portal BFF encaminha a transação ao Serviço de Transações, que a registra e publica uma mensagem no RabbitMQ.</p>
+        </li>
+        <li class="about-step">
+          <span class="about-step-number">02</span>
+          <h3>Análise</h3>
+          <p>O Serviço de Análise consome a mensagem, aplica regras fictícias, salva o resultado e publica um evento no Kafka.</p>
+        </li>
+        <li class="about-step">
+          <span class="about-step-number">03</span>
+          <h3>Acompanhamento</h3>
+          <p>O Serviço de Transações atualiza o status; o portal apresenta o fluxo e o Redis demonstra o uso de cache.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="about-card about-learning-card" aria-labelledby="about-learning-title">
+      <p class="eyebrow">CONCEITOS EXPLORADOS</p>
+      <h2 id="about-learning-title">O que a demonstração aborda</h2>
+      <ul class="about-concepts">
+        <li>BFF e APIs REST</li>
+        <li>Microserviços e bancos isolados</li>
+        <li>RabbitMQ, Kafka e processamento assíncrono</li>
+        <li>Idempotência, retentativas e DLQ</li>
+        <li>Cache Redis e testes automatizados</li>
+      </ul>
+    </section>
+
+    <aside class="about-note" aria-label="Aviso sobre o uso do projeto">
+      <span aria-hidden="true">!</span>
+      <p>
+        <strong>Importante:</strong> as regras de análise são simplificadas e fictícias. O sistema
+        é apenas uma demonstração educacional e não deve ser usado para avaliar transações reais.
+      </p>
+    </aside>
+
+    <footer class="page-footer">
+      <span>Projeto didático · Não utilizar para decisões financeiras reais.</span>
+      <span>Bootcamp do Mercado Livre · Demonstração educacional</span>
+    </footer>
+  </main>
+</body>
+</html>
