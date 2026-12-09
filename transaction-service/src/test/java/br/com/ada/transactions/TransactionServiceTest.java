@@ -91,6 +91,14 @@ class TransactionServiceTest {
     }
 
     @Test
+    void findStatusReturnsEmptyWhenTransactionDoesNotExist() {
+        UUID id = UUID.randomUUID();
+        when(repository.findById(id)).thenReturn(Optional.empty());
+
+        assertEquals(Optional.empty(), service.findStatus(id));
+    }
+
+    @Test
     void findRecentReturnsTransactionsNewestFirstWithTrackingDetails() {
         Transaction transaction = new Transaction(
                 UUID.randomUUID(),
