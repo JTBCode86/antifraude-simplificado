@@ -13,6 +13,7 @@ O projeto não está pronto para produção. As melhorias necessárias estão de
 - [Demo](#demo)
 - [Requisitos](#requisitos)
 - [Como executar](#como-executar)
+- [Imagens publicadas](#imagens-publicadas)
 - [Testes](#testes-automatizados)
 - [Trade-offs](#trade-offs)
 - [ADRs](#adrs)
@@ -163,6 +164,23 @@ Se algum serviço ainda estiver iniciando, aguarde e consulte os logs para ident
 **A consulta de análise retorna `404`:** o processamento é assíncrono. Aguarde a mensagem ser consumida pelo Serviço de Análise e repita a consulta; o status da transação pode ser acompanhado em `/api/transacoes/{id}/status`.
 
 **A inicialização informa que uma porta já está em uso:** encerre o processo ou container que está ocupando a porta indicada e inicie o Compose novamente. Consulte a tabela acima para os endereços usados pelo projeto. Evite `docker compose down -v` para esse diagnóstico, pois esse comando apaga os dados persistidos.
+
+<a id="imagens-publicadas"></a>
+## 📦 Imagens no GitHub Packages
+
+O workflow **Publicar imagens** publica as três aplicações no GitHub Container Registry quando um release é publicado ou por execução manual. As imagens usam a tag Git do release, por exemplo `v0.1.0`, e são construídas a partir do código dessa tag. São aceitas tags como `v0.1.0` e `v0.1.0-beta.1`, sem metadados `+build`. Uma execução com tag inválida ou inexistente falha.
+
+Para publicar uma tag já existente, como `v0.1.0`, após integrar o workflow à branch padrão: em **Actions → Publicar imagens → Run workflow**, escolha a branch padrão e informe a tag no campo solicitado. O workflow usa o `GITHUB_TOKEN` e não precisa de um token pessoal. Cada imagem é publicada separadamente; confira os três jobs caso alguma publicação falhe.
+
+Na primeira publicação, o GitHub cria os pacotes privados por padrão. Para disponibilizá-los publicamente, ajuste a visibilidade de cada pacote em **Package settings → Change visibility**. Depois disso, é possível baixá-los sem autenticação:
+
+```powershell
+docker pull ghcr.io/jtbcode86/antifraude-transaction-service:v0.1.0
+docker pull ghcr.io/jtbcode86/antifraude-analysis-service:v0.1.0
+docker pull ghcr.io/jtbcode86/antifraude-portal-service:v0.1.0
+```
+
+O Compose acima continua construindo as imagens localmente; baixar as imagens não altera sua configuração. A tag Git e as tags das imagens não alteram a versão Maven, que permanece `0.1.0-SNAPSHOT`.
 
 <a id="testes-automatizados"></a>
 ## 🧪 Testes automatizados
